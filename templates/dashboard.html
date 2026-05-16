@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberShield AI</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <h2>CyberShield</h2>
+
+    </div>
+
+    <ul>
+
+        <li class="active">
+            <a href="/">Dashboard</a>
+        </li>
+
+        <li>
+            <a href="#analysis">Threat Analysis</a>
+        </li>
+
+        <li>
+            <a href="#history">Recent Scans</a>
+        </li>
+
+        <li>
+            <a href="#reports">Reports</a>
+        </li>
+
+    </ul>
+
+</div>
+
+
+<!-- Main Content -->
+
+<div class="main-content">
+
+    <!-- Topbar -->
+
+    <div class="topbar">
+
+        <div>
+
+            <h1>CyberShield Dashboard</h1>
+
+            <p>AI Powered Cybersecurity URL Scanner</p>
+
+        </div>
+
+        <div class="status-box">
+
+            SYSTEM ACTIVE
+
+        </div>
+
+    </div>
+
+
+    <!-- URL Scanner -->
+
+    <div class="scanner-card">
+
+        <form action="/scan" method="post">
+
+            <input
+                type="text"
+                name="url"
+                placeholder="Enter suspicious URL..."
+                required
+            >
+
+            <button type="submit">
+
+                Scan URL
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- Threat Analysis -->
+
+    {% if result %}
+
+    <div class="analysis-card" id="analysis">
+
+        <div class="analysis-header">
+
+            <h2>Threat Analysis</h2>
+
+            <span class="badge">
+
+                AI ANALYZED
+
+            </span>
+
+        </div>
+
+        <div class="url-box">
+
+            {{ url }}
+
+        </div>
+
+        {% if result.status == "LOW RISK" %}
+
+            <div class="risk-status green">
+
+                {{ result.status }}
+
+            </div>
+
+        {% elif result.status == "MEDIUM RISK" %}
+
+            <div class="risk-status orange">
+
+                {{ result.status }}
+
+            </div>
+
+        {% else %}
+
+            <div class="risk-status red">
+
+                {{ result.status }}
+
+            </div>
+
+        {% endif %}
+
+        <div class="score-circle">
+
+            {{ result.risk }}%
+
+        </div>
+
+        <div class="findings">
+
+            <h3>Security Findings</h3>
+
+            <ul>
+
+                {% for msg in result.messages %}
+
+                <li>{{ msg }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- Scan History -->
+
+    <div class="history-card" id="history">
+
+        <div class="analysis-header">
+
+            <h2>Recent Scan History</h2>
+
+            <span class="badge">
+
+                LIVE DATABASE
+
+            </span>
+
+        </div>
+
+        <table>
+
+            <tr>
+
+                <th>URL</th>
+
+                <th>Risk</th>
+
+                <th>Score</th>
+
+            </tr>
+
+            {% for scan in scans[::-1] %}
+
+            <tr>
+
+                <td>{{ scan.url }}</td>
+
+                <td>{{ scan.risk }}</td>
+
+                <td>{{ scan.score }}%</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+
+    <!-- Reports Section -->
+
+    <div class="history-card" id="reports">
+
+        <div class="analysis-header">
+
+            <h2>Security Reports</h2>
+
+            <span class="badge">
+
+                GENERATED
+
+            </span>
+
+        </div>
+
+        <p>
+
+            CyberShield AI continuously analyzes suspicious URLs,
+            detects phishing indicators, monitors risky behavior,
+            and stores scan history for cybersecurity auditing.
+
+        </p>
+
+        <br>
+
+        <p>
+
+            Features Included:
+
+        </p>
+
+        <br>
+
+        <ul>
+
+            <li>✔ Advanced URL Risk Analysis</li>
+            <li>✔ HTTPS Detection</li>
+            <li>✔ Suspicious Keyword Monitoring</li>
+            <li>✔ Long URL Detection</li>
+            <li>✔ Subdomain Analysis</li>
+            <li>✔ Database Scan History</li>
+            <li>✔ AI Powered Threat Detection</li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

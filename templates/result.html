@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Scan Result</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+<div class="bg-animation"></div>
+
+<div class="container">
+
+    <h1>Threat Analysis</h1>
+
+    <div class="result">
+
+        <p class="scan-url">
+            {{ url }}
+        </p>
+
+        {% if result.status == "LOW RISK" %}
+
+            <h2 class="low">
+                {{ result.status }}
+            </h2>
+
+        {% elif result.status == "MEDIUM RISK" %}
+
+            <h2 class="medium">
+                {{ result.status }}
+            </h2>
+
+        {% else %}
+
+            <h2 class="high">
+                {{ result.status }}
+            </h2>
+
+        {% endif %}
+
+        <div class="score">
+            {{ result.risk }}%
+        </div>
+
+        <h3>Security Findings</h3>
+
+        <ul>
+
+            {% for msg in result.messages %}
+
+                <li>{{ msg }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+        <br>
+
+        <a href="/" class="back-btn">
+            Scan Another URL
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
