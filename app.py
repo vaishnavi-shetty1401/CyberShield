@@ -24,6 +24,7 @@ async def home(request: Request):
     db.close()
 
     return templates.TemplateResponse(
+        request,
         "dashboard.html",
         {
             "request": request,
@@ -56,6 +57,7 @@ async def scan(request: Request, url: str = Form(...)):
     db.close()
 
     return templates.TemplateResponse(
+        request,
         "dashboard.html",
         {
             "request": request,
