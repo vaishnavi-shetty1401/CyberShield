@@ -8,14 +8,14 @@ from database import SessionLocal, Scan
 
 app = FastAPI()
 
-# Static Files
+# Static Folder
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
-# Templates
+# Templates Folder
 templates = Jinja2Templates(directory="templates")
 
 
-# Home Page + Dashboard
+# HOME PAGE
 @app.get("/", response_class=HTMLResponse)
 async def home(request: Request):
 
@@ -26,9 +26,8 @@ async def home(request: Request):
     db.close()
 
     return templates.TemplateResponse(
-        request=request,
-        name="dashboard.html",
-        context={
+        "dashboard.html",
+        {
             "request": request,
             "result": None,
             "url": "",
@@ -37,7 +36,7 @@ async def home(request: Request):
     )
 
 
-# Scan URL
+# SCAN URL
 @app.post("/scan", response_class=HTMLResponse)
 async def scan(request: Request, url: str = Form(...)):
 
@@ -55,18 +54,16 @@ async def scan(request: Request, url: str = Form(...)):
     )
 
     db.add(new_scan)
-
     db.commit()
 
-    # Get All Scans
+    # Fetch All Scans
     scans = db.query(Scan).all()
 
     db.close()
 
     return templates.TemplateResponse(
-        request=request,
-        name="dashboard.html",
-        context={
+        "dashboard.html",
+        {
             "request": request,
             "result": result,
             "url": url,
