@@ -8,14 +8,11 @@ from database import SessionLocal, Scan
 
 app = FastAPI()
 
-# Static Files
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
-# Templates
 templates = Jinja2Templates(directory="templates")
 
 
-# HOME PAGE
 @app.get("/", response_class=HTMLResponse)
 async def home(request: Request):
 
@@ -35,7 +32,6 @@ async def home(request: Request):
     )
 
 
-# SCAN URL
 @app.post("/scan", response_class=HTMLResponse)
 async def scan(request: Request, url: str = Form(...)):
 
